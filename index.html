@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <title>DuPass - Gerador de Senhas Profissional</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <section class="card main-card">
+      <div class="hero">
+        <div class="brand">
+          <div class="brand-icon">🔐</div>
+          <div>
+            <h1 id="appTitle">DuPass</h1>
+            <p id="appSubtitle">Gerador de senhas profissional, moderno e multilíngue.</p>
+          </div>
+        </div>
+
+        <div class="language-select">
+          <label class="field-label" id="languageLabel" for="language">Idioma</label>
+          <select id="language">
+            <option value="pt">Português</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="it">Italiano</option>
+            <option value="ja">日本語</option>
+            <option value="ru">Русский</option>
+            <option value="de">Deutsch</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="field-label" id="generatedPasswordLabel" for="passwordOutput">Senha gerada</label>
+      <div class="password-box">
+        <input
+          id="passwordOutput"
+          class="password-output"
+          type="text"
+          readonly
+          value=""
+        />
+        <button class="btn btn-secondary" id="copyBtn">Copiar</button>
+        <button class="btn btn-primary" id="generateBtn">Gerar</button>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="control-card">
+          <div class="row-between">
+            <div>
+              <label class="field-label" id="lengthLabel" for="lengthRange">Tamanho da senha</label>
+              <div style="font-size: 1.5rem; font-weight: 800;" id="lengthValue">20</div>
+            </div>
+            <div style="width: 120px;">
+              <label class="field-label" id="lengthInputLabel" for="lengthNumber">Valor</label>
+              <input id="lengthNumber" type="number" min="4" max="128" value="20" />
+            </div>
+          </div>
+
+          <div class="range-wrap">
+            <input id="lengthRange" type="range" min="4" max="128" value="20" />
+          </div>
+
+          <div class="quick-actions">
+            <button class="chip" data-length="12">12</button>
+            <button class="chip" data-length="16">16</button>
+            <button class="chip" data-length="20">20</button>
+            <button class="chip" data-length="24">24</button>
+            <button class="chip" data-length="32">32</button>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <label class="field-label" id="presetLabel">Modelos rápidos</label>
+          <div class="quick-actions">
+            <button class="chip preset-btn" data-preset="balanced" id="presetBalanced">Equilibrada</button>
+            <button class="chip preset-btn" data-preset="strong" id="presetStrong">Forte</button>
+            <button class="chip preset-btn" data-preset="memorable" id="presetMemorable">Memorável</button>
+            <button class="chip preset-btn" data-preset="pin" id="presetPin">PIN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-card" style="margin-top: 18px;">
+        <label class="field-label" id="settingsLabel">Configurações de segurança</label>
+
+        <div class="switch-list">
+          <div class="switch">
+            <div class="switch-left">
+              <div class="switch-title" id="uppercaseTitle">Letras maiúsculas</div>
+              <div class="switch-desc" id="uppercaseDesc">Inclui A-Z</div>
+            </div>
+            <label class="toggle">
+              <input id="includeUppercase" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="switch">
+            <div class="switch-left">
+              <div class="switch-title" id="lowercaseTitle">Letras minúsculas</div>
+              <div class="switch-desc" id="lowercaseDesc">Inclui a-z</div>
+            </div>
+            <label class="toggle">
+              <input id="includeLowercase" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="switch">
+            <div class="switch-left">
+              <div class="switch-title" id="numbersTitle">Números</div>
+              <div class="switch-desc" id="numbersDesc">Inclui 0-9</div>
+            </div>
+            <label class="toggle">
+              <input id="includeNumbers" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="switch">
+            <div class="switch-left">
+              <div class="switch-title" id="symbolsTitle">Símbolos</div>
+              <div class="switch-desc" id="symbolsDesc">Inclui caracteres especiais</div>
+            </div>
+            <label class="toggle">
+              <input id="includeSymbols" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="switch">
+            <div class="switch-left">
+              <div class="switch-title" id="excludeSimilarTitle">Excluir semelhantes</div>
+              <div class="switch-desc" id="excludeSimilarDesc">Remove caracteres como O, 0, l, 1, I</div>
+            </div>
+            <label class="toggle">
+              <input id="excludeSimilar" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="switch">
+            <div class="switch-left">
+              <div class="switch-title" id="excludeAmbiguousTitle">Excluir ambíguos</div>
+              <div class="switch-desc" id="excludeAmbiguousDesc">Remove caracteres como { } [ ] ( ) / \ ' " ` , ; : .</div>
+            </div>
+            <label class="toggle">
+              <input id="excludeAmbiguous" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="switch">
+            <div class="switch-left">
+              <div class="switch-title" id="requireEveryTypeTitle">Exigir todos os tipos</div>
+              <div class="switch-desc" id="requireEveryTypeDesc">Garante ao menos um caractere de cada grupo ativo</div>
+            </div>
+            <label class="toggle">
+              <input id="requireEveryType" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="strength">
+        <div class="strength-header">
+          <div class="strength-title" id="strengthTitle">Força da senha</div>
+          <div class="strength-label" id="strengthLabel">-</div>
+        </div>
+        <div class="meter">
+          <div class="meter-bar" id="meterBar"></div>
+        </div>
+        <div class="strength-meta" id="strengthMeta">
+          Ajuste o tamanho e os tipos de caracteres para aumentar a segurança.
+        </div>
+      </div>
+
+      <div class="tips">
+        <div class="tip">
+          <strong id="tip1Title">Dica de segurança</strong>
+          <span id="tip1Text">Use senhas longas e únicas para cada conta importante.</span>
+        </div>
+        <div class="tip">
+          <strong id="tip2Title">Boa prática</strong>
+          <span id="tip2Text">Considere usar um gerenciador de senhas para armazenar combinações complexas.</span>
+        </div>
+      </div>
+
+      <div class="footer-note" id="footerNote">
+        Esta ferramenta gera senhas localmente no navegador. Nada é enviado para servidores.
+      </div>
+    </section>
+
+    <aside class="card side-card">
+      <div class="row-between" style="margin-bottom: 10px;">
+        <div>
+          <div style="font-size: 1.12rem; font-weight: 800;" id="historyTitle">Histórico recente</div>
+          <div style="color: var(--soft); font-size: 0.9rem;" id="historySubtitle">Últimas senhas geradas neste navegador</div>
+        </div>
+        <button class="btn btn-secondary" id="clearHistoryBtn">Limpar</button>
+      </div>
+
+      <div class="history-list" id="historyList"></div>
+
+      <div class="footer-note" id="historyNote">
+        O histórico é salvo apenas no seu navegador usando armazenamento local.
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
