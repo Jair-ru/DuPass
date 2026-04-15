@@ -1,6 +1,6 @@
 ````md
 # DuPass
-
+https://i.ibb.co/V0dLy6T6/imagem-2026-04-14-205620050.png
 Gerador de senhas profissional e avançado, desenvolvido com **HTML, CSS e JavaScript puro**, com interface moderna, geração local no navegador e suporte a múltiplos idiomas.
 
 ## Recursos
